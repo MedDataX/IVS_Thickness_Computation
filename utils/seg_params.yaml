@@ -1,0 +1,84 @@
+# Hyperparameters
+###################Data###########################
+nc: 1                        # number of bboxes classes
+num_keypoints: 1           # number of keypoints
+##################Network###
+input_size: 448            # input size of network
+input_channel: 3            # input channel of network
+keypoint_size: 1            # keypoint size of network
+min_box_size: 5            # minimum box size limit
+##################Training##########################
+start_epoch: 0            # start epoch
+save_interval: 100           # save checkpoint interval
+max_epoch: 1000            # total number of epochs to run
+batch_size: 32           # batch size per gpu
+num_workers: 8            # number of data loading workers
+min_lr: 0.0001            # initial learning rate
+max_lr: 0.01            # maximum learning rate
+momentum: 0.937            # SGD momentum/Adam beta1
+weight_decay: 0.0005            # optimizer weight decay
+warmup_epochs: 3.0            # warmup epochs
+box: 7.5 # (float) box loss gain
+cls: 0.5 # (float) cls loss gain (scale with pixels)
+dfl: 1.5 # (float) dfl loss gain
+pose: 12.0 # (float) pose loss gain
+kobj: 1.0 # (float) keypoint obj loss gain
+##############EMA##########
+use_model_ema: True            # use model EMA
+ema_decay: 0.9998            # model EMA decay
+##################Validation##########################
+start_eval_epoch: 1           # start eval epoch
+mAP_lower_bound: 0.3           # mAP lower bound for saving checkpoint during evaluation
+iou_thres: 0.7            # iou threshold for evaluation
+conf_thres: 0.001            # confidence threshold for evaluation (0.001 for val and 0.25 for predict)
+nms_thres: 0.45            # nms threshold for evaluation
+##################optimizer and scheduler##########
+optimizer: auto
+nbs: 64 # (int) nominal batch size
+lr0: 0.01 # (float) initial learning rate (i.e. SGD=1E-2, Adam=1E-3)
+lrf: 0.01 # (float) final learning rate (lr0 * lrf)
+momentum: 0.937 # (float) SGD momentum/Adam beta1
+weight_decay: 0.0005 # (float) optimizer weight decay 5e-4
+warmup_epochs: 3.0 # (float) warmup epochs (fractions ok)
+warmup_momentum: 0.8 # (float) warmup initial momentum
+warmup_bias_lr: 0.0 # (float) warmup initial bias lr # no higher than 0.01 for Adam
+
+scheduler: yoloxwarmcos            # name of LRScheduler, support from [cos, warmcos, multistep]
+warmup_lr: 0.0001            # warmup initial learning rate
+min_lr_ratio: 0.05            # minimum learning rate ratio for scheduler
+basic_lr_per_img: 0.01            # basic learning rate per image
+no_aug_epochs: 5          # number of epochs to train without augmentation
+min_lr_ratio: 0.05            # minimum learning rate ratio for scheduler
+cos_lr: False
+#####################Data Augmentation#############################
+flip_idx: [0] # (list) index of keypoints to flip
+pad_value: [0,0,0] # (list) pad value (RGB)
+aug_proba: 0.20
+hsv_h: 0.015            # image HSV-Hue augmentation (fraction)
+hsv_s: 0.7            # image HSV-Saturation augmentation (fraction)
+hsv_v: 0.4            # image HSV-Value augmentation (fraction)
+degrees: 0.0            # image rotation (+/- deg)
+translate: 0.1            # image translation (+/- fraction)
+scale: 0.5            # image scale (+/- gain)
+shear: 0.0            # image shear (+/- deg)
+perspective: 0.0 # (float) image perspective (+/- fraction), range 0-0.001
+flipud: 0.0            # image flip up-down (probability)
+fliplr: 0.5            # image flip left-right (probability)
+mosaic: 0.0            # image mosaic (probability)
+mix_up: 0.0            # image mix-up (probability)
+copy_paste: 0.0 # (float) segment copy-paste (probability)
+copy_paste_mode: "flip" # (str) the method to do copy_paste augmentation (flip, mixup)
+auto_augment: randaugment # (str) auto augmentation policy for classification (randaugment, autoaugment, augmix)
+erasing: 0.4 # (float) probability of random erasing during classification training (0-0.9), 0 means no erasing, must be less than 1.0.
+crop_fraction: 1.0 # (float) image crop fraction for classification (0.1-1), 1.0 means no crop, must be greater than 0.
+# Segmentation
+overlap_mask: False # (bool) masks should overlap during training (segment train only)
+mask_ratio: 1 # (int) mask downsample ratio (segment train only)
+
+
+names:
+  0: person
+
+colors:
+  person: [220, 20, 60]
+
